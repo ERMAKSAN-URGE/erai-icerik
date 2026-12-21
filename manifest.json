@@ -1,0 +1,60 @@
+{
+  "Version": "2026.12.21-0845",
+  "Model": "claude-haiku-5-5",
+  "MaxTokens": 1500,
+  "SupportEmail": "destek@ermaksan.com.tr",
+  "FeedbackUrl": "",
+  "Files": [
+    {
+      "Path": "prompt.json",
+      "Sha256": "b6965df72f929cd12d446b0f6f0d50bb2800e0ce1c5abc83923a53b9791c8341",
+      "Size": 6008
+    },
+    {
+      "Path": "terimler.json",
+      "Sha256": "39cc010e36364b45c722076f954eed411c137570eab3d2526c316e366d768c0d",
+      "Size": 34850
+    },
+    {
+      "Path": "videolar.json",
+      "Sha256": "3ccfd60b20d122d2683999b5c29d183dc0b0b450e6a329d7052aad46e85dd67a",
+      "Size": 15
+    },
+    {
+      "Path": "ErrorXML/cncSolutions.xml",
+      "Sha256": "61923040d6136aebd5b5a45c3cf9253ded27ec310ac9b8d27c0fd8ddcc046aec",
+      "Size": 30670
+    },
+    {
+      "Path": "Manuels/8_4_1_YENILIKLER.pdf",
+      "Sha256": "32c4e7e1d7f20d017deef74bb37cc11f0cbc60da2eb7113da2d3a372c01a56f1",
+      "Size": 540539
+    },
+    {
+      "Path": "Manuels/8_4_YENILIKLER.pdf",
+      "Sha256": "7911e54918eb14bbeae8de17149accbdf6bf087b045835bb463b99a20b6ee4b1",
+      "Size": 868705
+    },
+    {
+      "Path": "Manuels/8_5YENILIKLER.pdf",
+      "Sha256": "c03220ab2c936392d81fe84434ab53e7a63fc43311e959943a8bc3cf1b32b562",
+      "Size": 4327454
+    },
+    {
+      "Path": "Manuels/Fibermak Kullanım Kılavuzu V3.2.pdf",
+      "Sha256": "b5ae266700ca6dab46136131e0d7d552c070da562fb95a5bc98948d837c7f81b",
+      "Size": 8965786
+    },
+    {
+      "Path": "Manuels/Fibermak User Manual V3.5.pdf",
+      "Sha256": "faa45371930ef1ad21fe0d9a48b86703f14f0bfce777e9f27c9ff8d3f79fb044",
+      "Size": 13189051
+    },
+    {
+      "Path": "Manuels/KnowledgeBase/KnowledgeBase.jsonl",
+      "Sha256": "91f68480aebbe1e833cec399af72c42b72a8473e691269757b58c96f8b116b33",
+      "Size": 12465565
+    }
+  ],
+  "Pages": {}
+}

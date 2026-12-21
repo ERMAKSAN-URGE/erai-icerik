@@ -1,0 +1,805 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<cncSolutions>
+	<errors>
+
+		<error>
+			<id>70000</id>
+			<message>Sistem hatası</message>
+			<description> Bu hata mesajı dahili durumlar, hata çözümleri ve hatanın kaynaktaki yeri hakkında bilgi verir. Lütfen hata mesajı verilerinin tamamını CNC üreticisine verin. </description>
+			<response>
+				Class
+				2
+			</response>
+
+			<solution>
+				Class
+				8
+
+				Denetleyicinin yeniden başlatılmasını gerektirir.
+			</solution>
+
+			<parameter>
+				<info1>
+					İlgili eksenin mantıksal eksen numarası için bkz. P-AXIS-00016
+
+				</info1>
+				<info2>
+					İlgili eksenin sürücü tipi, bkz. P-AXIS-00020
+
+				</info2>
+				<info3>
+					Eksenin mevcut konumu
+
+				</info3>
+				<info4>
+					Negatif yazılım limit anahtarının konumu için bkz. P-AXIS-00178
+
+				</info4>
+				<info5>
+					Hatanın oluştuğu NC programının blok numarası.
+
+				</info5>
+			</parameter>
+		</error>
+		<error>
+			<id>70022</id>
+			<message>Negatif yazılım limit anahtarı etkinleştirildi.</message>
+			<description>
+				Eksenin mevcut gerçek konumu, negatif yazılım limit anahtarının konumundan daha küçüktür.
+				Ayrıca bkz. [FCT-A2// Bölüm: Açıklama]
+
+				Yazılım limit anahtarlarının konumları bir eksenin nominal ve gerçek konumunu izlemek için kullanılır. Eksen parametrelerinde her eksen için belirtilirler (bkz. P-AXIS-00177, P-AXIS-00178). Mevcut konumların izlenmesi için, bir eksenin hafif aşılmasının bir hata mesajını tetiklemesini önlemek amacıyla ek bir tolerans (bkz. P-AXIS-00179) belirtilebilir.
+
+				NC programında yazılım limit anahtarlarının konumları G98/G99 NC komutları ile ayarlanabilir veya değiştirilebilir.
+
+				Olası nedenler:
+
+				Yanlış bir NC programı
+				Eksen aşımı çok geniş.
+
+				Muhtemel çözümler:
+
+				Doğru NC programı
+				Pozisyon kontrol cihazının orantısal kazanç faktörünü (bkz. P-AXIS-00099) kontrol edin ve gerekirse azaltın.
+				Pozisyon kontrolörü toleransını artırın (bkz. P-AXIS-00179)
+			</description>
+
+			<response>
+				Class
+				Kapalı döngü kontrollü eksen durdurma.
+			</response>
+
+			<solution>
+				Class
+				NC programını düzeltin, eksen aşımını azaltın
+			</solution>
+
+			<parameter>
+				<info1>
+					İlgili eksenin mantıksal eksen numarası için bkz. P-AXIS-00016
+
+				</info1>
+				<info2>
+					İlgili eksenin sürücü tipi, bkz. P-AXIS-00020
+
+				</info2>
+				<info3>
+					Eksenin mevcut konumu
+
+				</info3>
+				<info4>
+					Negatif yazılım limit anahtarının konumu için bkz. P-AXIS-00178
+
+				</info4>
+				<info5>
+					Hatanın oluştuğu NC programının blok numarası.
+
+				</info5>
+			</parameter>
+		</error>
+		<error>
+			<id>70001</id>
+			<message>Bilinmeyen sürücü türü.</message>
+			<description> Belirtilen sürücü türü bilinmiyor. </description>
+			<response>
+				Class
+				3
+				İş işlemeyi iptal et
+			</response>
+
+			<solution>
+				Class
+				6
+				Doğru sürücü tipi, bkz. P-AXIS-00020
+			</solution>
+
+			<parameter>
+				<info1>
+					Mevcut değer [-]
+					Bilinmeyen sürücü tipi bkz. P-AXIS-00020
+				</info1>
+
+				<info2>
+					Mevcut değer [-]
+					Etkilenen eksenin mantıksal eksen numarası bkz. P-AXIS-00043
+				</info2>
+
+			</parameter>
+		</error>
+		<error>
+			<id>70081</id>
+			<message>Konum gecikmesi, boşta kalma durumunda aralığı aşıyor.</message>
+			<description>
+				Eksen hareketi sırasında konum gecikmesi, gerçek federasyon için izin verilen sınırı aştı.
+				Konum gecikmesi izleme fonksiyonu (bkz. [FCT-A1// Bölüm: Açıklama]), bir eksenin mevcut konum gecikmesinin bir sınırı aşıp aşmadığını izler. Eksen parametreleri listelerinde ayrı ayrı yapılandırılır ( P-AXIS-00167, P-AXIS-00168, P-AXIS-00169, P-AXIS-00170, P-AXIS-00172, P-AXIS-00176 ve P-AXIS -00191). Sayısal kontrol, izin verilen maksimum konum gecikmesinin hesaplanabileceği iki farklı yöntem sunar:
+
+				Tip 1: Standart yöntem – parametre tanımlı bir filtre kullanır
+
+				Tip 2: Doğrusal yöntem – teorik konum gecikmesine dayanır
+
+				İzin verilmeyen konum gecikmesinin olası nedenleri örneğin şunlar olabilir:
+
+				Ekseni sabit konumdan hareket ettiren dış kuvvet.
+				Konum kontrol cihazında ayarlanan kazanç faktörü çok küçükse (bkz. P-AXIS-00099), kalıcı konum gecikmesi çok büyüktür. Bu nedenle hareketsiz durumdaki kontrol ofseti çok büyük ve eksen verilen komut konumuna ulaşamıyor.
+			</description>
+
+			<response>
+				Sınıf
+				5
+				Arızalı eksen için ani eksen duruşu
+			</response>
+
+			<solution>
+				Sınıf
+				6
+				Muhtemel çözümler:
+
+				Dış gücün etkisini ortadan kaldırın
+				Pozisyon kontrol cihazının orantısal kazanç faktörünü Kv (bkz. P-AXIS-00099) artırın
+				Gerekirse konum gecikmesi izleme fonksiyonunun parametre ayarını değiştirin ([FCT-A1// Bölüm: Eksen parametreleri])
+			</solution>
+
+			<parameter>
+				<info1> Mantıksal eksen numarası [-] Etkilenen eksenin mantıksal eksen numarası bkz. P-AXIS-00016 </info1>
+				<info2> Sürücü tipi [-] İlgili eksenin sürücü tipi, bkz. P-AXIS-00020 </info2>
+				<info3> Mevcut değer [0,1 μm veya 0,0001°] Mevcut konum gecikmesi </info3>
+				<info4> Üst sınır değeri [0,1 μm veya 0,0001°] İzin verilen maksimum konum gecikmesi </info4>
+				<info5> Blok numarası [-] Hatanın oluştuğu NC programının blok numarası </info5>
+			</parameter>
+		</error>
+		<error>
+			<id>70101</id>
+			<message>Sürücü taşınacak ancak henüz etkinleştirilmedi.</message>
+			<description>
+				Sürücü durumu sürücünün enterpolasyon için hazır olmadığını göstermesine rağmen sürücünün taşınması gerekir.
+				Olası nedenler şunlardır:
+
+				-Sürücü denetleyicisinde etkinleştirme sinyali eksik
+				-Sürücünün gücü açık değil.
+				- Çalıştırılan donanım limit anahtarları veya diğer kilit mekanizmaları.
+			</description>
+
+			<response>
+				Class
+				5
+				Arızalı eksen için ani eksen duruşu
+			</response>
+
+			<solution>
+				Class
+				6
+				Sürücünün hareket etmesi için gerekli koşulları ayarlayın.
+			</solution>
+
+			<parameter>
+				<info1> Mantıksal eksen numarası [-] Etkilenen eksenin mantıksal eksen numarası bkz. P-AXIS-00016</info1>
+				<info2>Sürücü tipi [-] İlgili eksenin sürücü tipi, bkz. P-AXIS-00020</info2>
+				<info3> Mevcut değer [-] Sürücü durumu </info3>
+				<info4> Blok numarası [-] Hatanın oluştuğu NC programının blok numarası</info4>
+			</parameter>
+		</error>
+		<error>
+			<id>70022</id>
+			<message>Negatif yazılım limit anahtarı etkinleştirildi.</message>
+			<description>
+				Eksenin mevcut gerçek konumu, negatif yazılım limit anahtarının konumundan daha küçüktür.
+				Ayrıca bkz. [FCT-A2// Bölüm: Açıklama]
+				Yazılım limit anahtarlarının konumları bir eksenin nominal ve gerçek konumunu izlemek için kullanılır. Eksen parametrelerinde her eksen için belirtilirler (bkz. P-AXIS-00177, P-AXIS-00178). Mevcut konumların izlenmesi için, bir eksenin hafif aşılmasının bir hata mesajını tetiklemesini önlemek amacıyla ek bir tolerans (bkz. P-AXIS-00179) belirtilebilir.
+
+				NC programında yazılım limit anahtarlarının konumları G98/G99 NC komutları ile ayarlanabilir veya değiştirilebilir.
+
+				Olası nedenler:
+
+				Yanlış bir NC programı
+				Eksen aşımı çok geniş.
+
+				Muhtemel çözümler:
+
+				Doğru NC programı
+				Pozisyon kontrol cihazının orantısal kazanç faktörünü (bkz. P-AXIS-00099) kontrol edin ve gerekirse azaltın.
+				Pozisyon kontrolörü toleransını artırın (bkz. P-AXIS-00179)
+			</description>
+
+			<response>
+				Class
+				Kapalı döngü kontrollü eksen durdurma.
+			</response>
+
+			<solution>
+				Class
+				NC programını düzeltin, eksen aşımını azaltın
+			</solution>
+
+			<parameter>
+				<info1>
+					İlgili eksenin mantıksal eksen numarası için bkz. P-AXIS-00016
+
+				</info1>
+				<info2>
+					İlgili eksenin sürücü tipi, bkz. P-AXIS-00020
+
+				</info2>
+				<info3>
+					Eksenin mevcut konumu
+
+				</info3>
+				<info4>
+					Negatif yazılım limit anahtarının konumu için bkz. P-AXIS-00178
+
+				</info4>
+				<info5>
+					Hatanın oluştuğu NC programının blok numarası.
+
+				</info5>
+			</parameter>
+		</error>
+		<error>
+			<id>70024</id>
+			<message>SERCOS sürücüsünde hata. S-0-0011 ve S-0-0095'i kontrol edin.</message>
+			<description> SERCOS sürücüsünde bir hata meydana geldi. Oluşan hatayla ilgili bilgi almak ve sürücü durumunu kontrol etmek için S-0-0011 ve S-0-0095 kimlik numaralarını kontrol edin. Daha fazla hata teşhisi için sürücü üreticisinin belgelerine başvurun. </description>
+			<response>
+				Class
+				7
+				Eksenin kontrollü veya ani durması
+			</response>
+			<solution>
+				Class
+				6
+				Sürücü üreticisinin belgelerine başvurun
+			</solution>
+
+			<parameter>
+				<info1> Mantıksal eksen numarası [-] Etkilenen eksenin mantıksal eksen numarası bkz. P-AXIS-00016 </info1>
+				<info2> Sürücü tipi [-] İlgili eksenin sürücü tipi, bkz. P-AXIS-00020 </info2>
+				<info3> Mevcut değer [-] SERCOS sürücü durumu </info3>
+				<info4> Blok numarası [-] Hatanın oluştuğu NC programının blok numarası. </info4>
+			</parameter>
+		</error>
+		<error>
+			<id>50116</id>
+			<message>Acil durdurma etkinleştirildi.</message>
+			<description> Yüksek Seviye Arayüzünde, kanal özelinde bir acil durdurma komutu ayarlandı. CNC gerçek zamanlı kontrol sinyalleri hakkında ayrıntılı bilgi için bkz. [HLI//Control commands of a channel]. </description>
+			<response>
+				Class
+				6
+				Hareket durduruldu.
+			</response>
+			<solution>
+				Class
+				6
+				Kanal özelinde acil durdurma komutu
+				bahn_mc_control.emergency_stop.command_w
+				FALSE olarak ayarlanmalıdır.
+				NC reseti yapın.
+				Programı yeniden başlatın.
+			</solution>
+
+			<parameter>
+				<info1> Mevcut değer [-] Hareket etkisi kontrol bit alanı (Acil durdurma = 0x2) </info1>
+			</parameter>
+		</error>
+		<error>
+			<id>70159</id>
+			<message>Dijital sürücüdeki hata sıfırlama ile geri alınamıyor.</message>
+			<description> Sürücüdeki hata sıfırlama ile düzeltilmedi. Daha fazla hata teşhisi için sürücü üreticisinin belgelerine başvurun. </description>
+			<response>
+				Class
+				Arızalı eksen için ani eksen duruşu
+			</response>
+			<solution>
+				Class
+				Sürücü üreticisinin belgelerine başvurun
+			</solution>
+
+			<parameter>
+				<info1> Mantıksal eksen numarası [-] Etkilenen eksenin mantıksal eksen numarası bkz. P-AXIS-00016 </info1>
+				<info2> Sürücü tipi [-] İlgili eksenin sürücü tipi, bkz. P-AXIS-00020 </info2>
+			</parameter>
+		</error>
+		<error>
+			<id>150048</id>
+			<message>Sürekli jog modu içinde işletim modu seçimi yasadışı.</message>
+			<description>
+				Bir eksen için sürekli jog manuel işlem modu etkinleştirilmelidir, ancak eksen buna hazır değildir.
+				Her eksenin, manuel işlem modunda eksenin bazı aşamalarını yöneten bir durum makinesi vardır. Bir eksen için manuel işlem modu ve manuel giriş cihazı atamak istiyorsanız, bu manuel işlem modu makine durumu HAZIR (1) veya ETKİN (2) olmalıdır ([HLI//Manual mode].
+
+
+				Mesaj, eksenin manuel mod durum makinesi HAZIR (1) veya ETKİN (2) durumunda olmadığı için, ancak bir tuşun girişine göre manuel sürekli jog modunda bir eksenin hareket etmesi gerektiğini komutladınız.
+			</description>
+
+			<response>
+				Class
+				1
+				Uyarı
+
+				Eksen için sürekli jog modunu seçmeye yönelik bu girişimden önce manuel mod yapılandırması korunur.
+			</response>
+
+			<solution>
+				Class
+				1
+				Eksenin manuel işlem durum makinesini HAZIR durumuna getirin. Bunu yapmak için,
+
+				ya G200 veya G201, bir manuel mod türü veya manuel giriş cihazı eksenine atanmadan önce NC programında veya manuel bir blokta programlanmalıdır
+				veya NC kanalının işletim modu\işletim modu, HLI veya GUI üzerinden açıkça manuel işletim modu\Etkin'e geçirilmelidir.
+				[HLI// Bölüm: İşletim modları] ve [HLI// Bölüm: manuel işletim modu]
+			</solution>
+
+			<parameter>
+				<info1> Mantıksal eksen numarası [-] Sürekli jog modunun etkinleştirilmesi gereken eksenin mantıksal eksen numarası P-AXIS-00016. </info1>
+			</parameter>
+		</error>
+		<error>
+			<id>270061</id>
+			<message>Belirtilen hedef durum geçişinde izin verilmiyor.</message>
+			<description> Durumu değiştirmek için bir iş veya işlem modunu kendisini değiştirmek için gereken hedef durumun belirtilmesi gereklidir. Bu mesaja yol açan iş, gereken işlem modu için izin verilmeyen bir hedef durum içerir. </description>
+			<response>
+				Class
+				3
+				Geçiş gerçekleştirilmeyecek
+			</response>
+
+
+			<solution>
+				Class
+				1
+				Hedef durumu düzeltin ve yeni istek başlatın
+			</solution>
+
+			<parameter>
+				<info1> Seçilen hedef durum </info1>
+				<info2> Mevcut işlem modu </info2>
+			</parameter>
+		</error>
+		<error>
+			<id>70171</id>
+			<message>Eksen hareketine izin verilmiyor.</message>
+			<description> Eksen interpolasyonu başlatılmalıdır, ancak besleme serbest bırakma PLC tarafından ayarlanmamıştır. </description>
+			<response>
+				Class
+				5
+				Arızalı eksen için ani eksen duruşu
+			</response>
+
+
+			<solution>
+				Class
+				6
+				‘Besleme serbest bırakma’ ayarlayın
+			</solution>
+
+			<parameter>
+				<info1> Mantıksal eksen numarası [-] Etkilenen eksenin mantıksal eksen numarası bkz. P-AXIS-00016 </info1>
+
+			</parameter>
+		</error>
+		<error>
+			<id>70086</id>
+			<message>Bayrak 'eksen açık' ayarlanmadı.</message>
+			<description> PLC kontrolörü, "Eksen açık" kontrol bitini ayarlamamıştır. </description>
+			<response>
+				Class
+				5
+				Arızalı eksen için ani eksen duruşu
+			</response>
+			<solution>
+				Class
+				6
+				Kontrol bitini ‘eksen hazır’ olarak ayarlayın
+			</solution>
+
+			<parameter>
+				<info1> Mantıksal eksen numarası [-] Etkilenen eksenin mantıksal eksen numarası bkz. P-AXIS-00016 </info1>
+
+			</parameter>
+		</error>
+		<error>
+			<id>21247</id>
+			<message>Kartezyen dönüşümler program sonunda hala etkin.</message>
+			<description> Program sonunda (M02, M30), #CS ON / #ACS ON komutuyla seçilen koordinat sistemleri (dönüşümler) hala etkindir. </description>
+			<response>
+				Class
+				1
+				NC programı işlemeye devam edin.
+			</response>
+			<solution>
+				Class
+				1
+				NC programı ekleyin. Program sonundan önce CS OFF / #ACS OFF veya #CS OFF ALL / #ACS OFF ALL girin.
+			</solution>
+
+			<parameter>
+
+			</parameter>
+		</error>
+		<error>
+			<id>50057</id>
+			<message>Ölçüm gerçekleştirilmedi.</message>
+			<description>
+				G100 ölçüm fonksiyonunu kullanırken bir eksende ölçüm sinyali etkinleştirilmedi.
+				G100 ölçüm fonksiyonu hakkında ayrıntılı bilgi için, [FCT-C4], [PROG// Bölüm: Ölçüm fonksiyonları].
+			</description>
+			<response>
+				Class
+				6
+				Hareket durduruldu.
+			</response>
+
+			<solution>
+				Class
+				6
+				Etkilenen eksenlerde ölçüm sinyalini kontrol edin.
+
+				Ölçüm kesintisi olan tüm ölçüm eksenlerinde ölçüm sinyalini ayarlayın.
+			</solution>
+
+			<parameter>
+				<info1> Mantıksal eksen numarası [-] İlgili eksenin mantıksal eksen numarası P-AXIS-00016. </info1>
+
+			</parameter>
+		</error>
+		<error>
+			<id>20829</id>
+			<message>Dize etiketlerinin sayısı optimize edilmiş program yürütme için çok büyük.</message>
+			<description>
+				Bir atlama çağrısının hızlı yürütülmesi için dize etiketleri için maksimum bellek konumu sayısına ulaşıldı.
+				Karşılık gelen program konumuyla daha fazla dize etiketi kaydetmek mümkün değildir.
+				Optimize edilmiş program yürütme, dize etiketinin (atlama hedefi) program konumunun saklandığı ve bu atlama hedefinin herhangi bir arama çalışması olmadan hemen kullanılabilir olduğu anlamına gelir.
+				Üst sınır aşıldığında, her yeni dize etiketi, bir atlama çağrısı durumunda tekrar aranmalıdır. Bu, program çalışma süresini uzatır.
+			</description>
+
+			<response>
+				Class
+				1
+				NC programı işlemeye devam edin.
+			</response>
+
+			<solution>
+				Class
+				1
+				Kullanılan dize etiketlerinin sayısını kontrol edin ve azaltın.
+			</solution>
+
+			<parameter>
+				<info1> Limit değeri [-] Saklanabilen maksimum dize etiketi sayısı </info1>
+
+			</parameter>
+		</error>
+		<error>
+			<id>70020</id>
+			<message>Dinamik konum gecikmesi aralığı aşıyor.</message>
+			<description>
+				Eksen hareketi sırasında, konum gecikmesi mevcut hareket hızı için izin verilen sınırı aştı.
+				Dinamik izleme/takip hata izleme ([FCT-A1// Bölüm: Açıklama]) bir eksen hareket ettirildiğinde hareket hızının bir fonksiyonu olarak izin verilen konum gecikmesini hesaplar. Eksen parametreleri listelerinde ayrı ayrı yapılandırılır (P-AXIS-00167, P-AXIS-00168, P-AXIS-00169, P-AXIS-00170, P-AXIS-00172, P-AXIS-00176 ve P-AXIS-00191). NC kontrolü, maksimum izin verilen konum gecikmesinin hesaplanabileceği iki farklı yöntem sunar:
+				Tip 1: Standart yöntem – parametre tanımlı bir filtre kullanır
+				Tip 2: Doğrusal yöntem – teorik konum gecikmesine dayanır
+
+				İzin verilmeyen konum gecikmesinin olası nedenleri örneğin şunlar olabilir:
+
+				Ekseni için belirtilen çok büyük ivmeler
+				Eylem sisteminde sürtünme varlığı
+				Eksen bloke durumda ve serbestçe hareket edemiyor
+				Kötü ayarlanmış konum kontrolörü (kazanç faktörü için bkz. P-AXIS-00099)
+				Sürücü tipi SERCOS: Sürücülerde ve eksen parametrelerinde farklı orantısal kazanç değerleri kullanılıyorsa.
+			</description>
+
+			<response>
+				Class
+				8
+				Eksenin kontrollü durması, kontrol döngüsü açık.
+			</response>
+
+			<solution>
+				Class
+				6
+				Konum kontrolörünü kontrol edin, hareket özgürlüğü; daha küçük ivmeler
+			</solution>
+
+			<parameter>
+				<info1> Mantıksal eksen numarası [-] Etkilenen eksenin mantıksal eksen numarası bkz. P-AXIS-00016 </info1>
+				<info2> Sürücü tipi [-] İlgili eksenin sürücü tipi, bkz. P-AXIS-00020 </info2>
+				<info3> Mevcut değer [0,1 μm veya 0,0001°] Mevcut konum gecikmesi </info3>
+				<info4> Üst sınır değeri [0,1 μm veya 0,0001°] İzin verilen maksimum konum gecikmesi </info4>
+				<info5> Blok numarası [-] Hatanın oluştuğu NC programının blok numarası. </info5>
+			</parameter>
+		</error>
+		<error>
+			<id>20812</id>
+
+
+			<message>Dosya adı belirtilmedi. İşleme yapılmıyor.</message>
+
+			<description> Program başlangıcında bir NC programının adı belirtilmedi. </description>
+			<response>
+				Class
+				1
+				NC programı başlatma tekrar yapılabilir.
+			</response>
+
+			<solution>
+				Class
+				1
+				Program adını girdikten sonra programın başlatılması.
+			</solution>
+
+		</error>
+		<error>
+			<id>70204</id>
+			<message>Sıfırlama kilitli, çünkü önceden maksimum izin verilen ana-/köle yol mesafesi aşıldı.</message>
+
+			<description> Gantry modunda daha önce ana ve köle eksen arasındaki maksimum izin verilen yol farkı (bkz. P-AXIS-00071) aşıldığı için denetleyicinin sıfırlanması mümkün değildir. Kontrolün sıfırlanması bu hatayı çözemez. </description>
+			<response>
+				Class
+				5
+			</response>
+
+			<solution>
+				Class
+				6
+				Denetleyiciyi yeniden başlatın
+			</solution>
+
+			<parameter>
+				<info1> Mevcut değer [1μm/s veya 0.001°/s] Ana ve köle arasındaki mevcut konum farkı </info1>
+				<info2> Limit değeri [1μm/s veya 0.001°/s] Maksimum izin verilen yol farkı bkz. P-AXIS-00071 </info2>
+				<info3> Mantıksal eksen numarası [-] Köle eksenin mantıksal eksen numarası P-AXIS-00016 </info3>
+				<info4> Mevcut değer [1μm/s veya 0.001°/s] Köle eksenin mevcut konumu </info4>
+				<info5> Mevcut değer [1μm/s veya 0.001°/s] Ana eksenin mevcut konumu </info5>
+			</parameter>
+		</error>
+		<error>
+			<id>70040</id>
+			<message>Sürücüdeki hata sıfırlama ile giderilemedi.</message>
+
+			<description> Sürücüdeki hata sıfırlama ile düzeltilmedi. Daha fazla hata teşhisi için sürücü üreticisinin belgelerine başvurun. </description>
+			<response>
+				Class
+				5
+				Arızalı eksen için ani eksen duruşu
+			</response>
+
+			<solution>
+				Class
+				6
+				Sürücü üreticisinin belgelerine başvurun
+			</solution>
+
+			<parameter>
+				<info1> Mantıksal eksen numarası [-] Etkilenen eksenin mantıksal eksen numarası bkz. P-AXIS-00016 </info1>
+				<info2> Sürücü tipi [-] İlgili eksenin sürücü tipi, bkz. P-AXIS-00020 </info2>
+				<info3> Blok numarası [-] Hatanın oluştuğu NC programının blok numarası. </info3>
+			</parameter>
+		</error>
+		<error>
+			<id>120003</id>
+			<message>Negatif yazılım limit anahtarı aşıldı.</message>
+
+			<description>
+				Eksen komut konumu, eksenin negatif yazılım limit anahtarına (bkz. P-AXIS-00177) ulaştı veya aştı. Dairesel hareket bloklarını kullanırken, bu bloktaki belirtilen eksenin minimal komut değeri izlenir. Ofsetler, örneğin sıfır ofsetler, hesaplamaya zaten dahildir.
+				Yazılım limit anahtarı hakkında daha fazla bilgi için bkz. [FCT-A2// Bölüm: Açıklama].
+			</description>
+
+			<response>
+				Class
+				2
+				NC programını iptal et
+			</response>
+
+			<solution>
+				Class
+				6
+				Bir hareket programlarken yazılım limit anahtarını kontrol edin.
+
+				Yazılım limit anahtarını G98 ile kaydırın.
+
+				Eksen yapılandırmasında yazılım limit anahtarını P-AXIS-00177'de değiştirin
+			</solution>
+
+			<parameter>
+				<info1> Mantıksal eksen numarası [-] İlgili eksenin mantıksal eksen numarası P-AXIS-00016. </info1>
+				<info2> Mevcut değer [0.1 μm veya 0,0001°] Eksenin mevcut komut değeri. Dairesel blok için: bu hareket bloğu için belirtilen eksenin minimum komut değeri </info2>
+				<info3> Alt limit değeri [0.1 μm veya 0,0001°] Negatif yazılım limit anahtarı P-AXIS-00177. </info3>
+				<info4> Mevcut değer [0.1 μm veya 0,0001°] Gerçek hareket bloğundaki eksenin başlangıç noktası (ACS koordinat sistemi içinde) </info4>
+				<info5> Mevcut değer [0.1 μm veya 0,0001°] Gerçek hareket bloğundaki eksenin hedef noktası (ACS koordinat sistemi içinde) </info5>
+			</parameter>
+		</error>
+		<error>
+			<id>70049</id>
+			<message>Kontrolör serbest bırakması eksik.</message>
+
+			<description> Eksen hareket ettirilmelidir, ancak kontrolör serbest bırakması ayarlanmamıştır. </description>
+			<response>
+				Class
+				5
+				İlgili eksen için ani veya kontrollü eksen duruşu
+			</response>
+
+			<solution>
+				Class
+				6
+				Kontrolör serbest bırakmayı ayarlayın
+			</solution>
+
+			<parameter>
+				<info1> Mantıksal eksen numarası [-] Etkilenen eksenin mantıksal eksen numarası bkz. P-AXIS-00016 </info1>
+			</parameter>
+		</error>
+		<error>
+			<id>110117</id>
+			<message>SERCOS protokolü üzerinden ölçüm yalnızca SERCOS tipi sürücüler için geçerlidir.</message>
+
+			<description> SERCOS ölçümü için P-AXIS-00116 parametresi için geçersiz parametre ayarı. </description>
+			<response> Sınıf 1 P-AXIS-00116 parametresi varsayılan değere atanır. </response>
+			<solution> Sınıf 1 P-AXIS-00116 parametresini yalnızca sürücü tipi P-AXIS-00020 de SERCOS olarak ayarlandıysa kullanın. </solution>
+			<parameter>
+				<info1> Mantıksal eksen numarası [-] İlgili eksenin mantıksal eksen numarası P-AXIS-00016. </info1>
+				<info2> Mevcut değer [-] P-AXIS-00116'nın mevcut değeri. </info2>
+				<info3> Sürücü tipi [-] P-AXIS-00020'nin mevcut değeri </info3>
+				<info4> Düzeltme değeri [-] P-AXIS-00116'nın düzeltilmiş değeri. </info4>
+			</parameter>
+		</error>
+		<error>
+			<id>20812</id>
+			<message>Dosya adı belirtilmedi. İşleme yapılmıyor.</message>
+
+			<description> Program başlangıcında bir NC programının adı belirtilmedi. </description>
+			<response> Sınıf 1 NC programı başlatma tekrar yapılabilir. </response>
+			<solution> Sınıf 1 Program adını girdikten sonra programın başlatılması. </solution>
+		</error>
+		<error>
+			<id>50041</id>
+			<message>Pozitif yazılım limit anahtarı devreye girdi.</message>
+
+			<description>
+				Manuel işlem modu etkinleştirildiğinde, hareket, ofset sınırlarına ve yazılım limit anahtarlarına göre izlenir. Standart işlemde hareket, ofset sınırlarında hata mesajı olmadan durur.
+				Eksen parametresi P-AXIS-00554, yazılım limit anahtarlarının davranışını etkileyebilir.
+			</description>
+
+			<response> Sınıf 4 Hareket durduruldu. </response>
+			<solution>
+				Sınıf 6 Ekseni geçerli aralığa taşıyın.
+				Manuel mod ofset sınırları aracılığıyla izin verilen hareketi sınırlayın (P-AXIS-00137, P-AXIS-00138)
+				Manuel mod hareketinin hızını azaltın (P-AXIS-00213).
+			</solution>
+
+			<parameter>
+				<info1> Mantıksal eksen numarası [-] Etkilenen eksenin mantıksal eksen numarası P-AXIS-00016 </info1>
+				<info2> Mevcut değer [0.1 μm veya 0.0001°] Manuel modun mevcut aktif komut konumu. </info2>
+				<info3> Üst limit değeri [0.1 μm veya 0.0001°] Pozitif yazılım limit anahtarı P-AXIS-00178. </info3>
+				<info4> Mevcut değer [0.1 μm veya 0.0001°] Eksenin mevcut manuel mod konumu </info4>
+				<info5> Mevcut değer [0.1 μm veya 0.0001°] Mevcut döngüdeki göreceli manuel mod artışları </info5>
+			</parameter>
+		</error>
+		<error>
+			<id>50120</id>
+
+			<message>Maksimum izin verilen eksen ivmesi aşıldı.</message>
+
+			<description> Eksen parametre listesinde ayarlanan maksimum eksen ivmesi (P-AXIS-00008), izin verilen sınırın üzerinde aşıldı. Dinamik önden bakma, P-AXIS-00442 parametresiyle tanımlanan hata eşiğini de dikkate alır. </description>
+			<response> Sınıf 6 Hareket durduruldu. </response>
+			<solution> Sınıf 6 Teşhis </solution>
+			<parameter>
+				<info1> Mantıksal eksen numarası [-] İlgili eksenin mantıksal eksen numarası (P-AXIS-00016). </info1>
+				<info2> Mevcut değer [-] Eksenin mevcut nominal ivmesi. </info2>
+				<info3> Limit değeri [-] Eksenin maksimum izin verilen ivmesi (P-AXIS-00008). </info3>
+				<info4> Mevcut değer [mm/s^2 veya °/s^2] Mevcut ivmenin maksimum izin verilen ivmeye oranı (mutlak değer). </info4>
+				<info5> Mevcut değer [0.1 μm veya 0.0001°] İzin verilen ivme fazlası için faktör (P-AXIS-00442). </info5>
+			</parameter>
+		</error>
+		<error>
+			<id>70082</id>
+
+			<message>Eksen konum penceresinin içinde olamama sonunda geçiş süresi.</message>
+
+			<description>
+				Eksen tam geçiş süresinin sonunda tolerans penceresinin içinde değil.
+
+				(Konum sapması izleme fonksiyonu hakkında bakınız [FCT-A3// Bölüm: Açıklama]) Hedef konuma yaklaşırken gerçek konumun belirli bir süre içinde (P-AXIS-00151'e bakın) tam durma penceresi (P-AXIS-00236'ya bakın) içinde kalmasını izler. Eğer eksenin komut konumu programın hedef konumuna ulaşırsa, zaman takibi başlar. Gerçek konum tam durma penceresi içine girdiğinde kapanır.
+
+				Olası hata sebepleri:
+
+				Hatalı ayarlanmış konum kontrolörü, örneğin çok büyük sabit kontrol sapması veya çok büyük aşım.
+
+				Mekanik sistemde fazla sürtünme.
+
+				Eksen bloke durumda ve serbestçe hareket edemiyor.
+
+			</description>
+			<response> Sınıf 5 Arızalı eksen için ani durdurma </response>
+			<solution>
+				Sınıf 6 Olası Çözümler:
+				Konum kontrolörünün orantısal kazanç faktörünü artırın, kontrol sapması çok büyükse.
+
+				Eksenin aşımını azaltmak için konum kontrolörünün kazanç faktörünü azaltın (P-AXIS-00099'a bakın).
+
+				Mekanik sistemdeki sürtünmeyi azaltın.
+
+				Gerekiyorsa tam durma penceresini (P-AXIS-00236'ya bakın) veya geçiş süresini (P-AXIS-00151'e bakın) artırın.
+			</solution>
+
+			<parameter>
+				<info1>
+					Mantıksal eksen numarası [-]
+
+					ilgili eksenin mantıksal eksen numarası P-AXIS-00016
+
+				</info1>
+				<info2>
+					Sürücü tipi [-]
+
+					ilgili eksenin sürücü tipi, P-AXIS-00020'ye bakın
+
+				</info2>
+				<info3>
+					Üst sınır değeri [μsn]
+
+					Maksimum izin verilen geçiş süresi P-AXIS-00151'e bakın
+
+				</info3>
+				<info4>
+					Blok numarası [-]
+
+					Hatanın meydana geldiği NC programının blok numarası
+
+				</info4>
+				<info5>
+					Geçerli değer [-]
+
+					Gerçek konum sapması aralıklar olarak
+
+				</info5>
+			</parameter>
+		</error>
+		<error>
+			<id>70090</id>
+
+			<message>master ve slave arasındaki konum sapması izin verilen aralığı aşıyor.</message>
+
+			<description>
+				Gantry kipinde bir hata meydana geldi. master ve slave ekseni arasındaki konum sapması, kontrolcü sıfırlanarak halen düzeltilebilecek maksimum yol farkından büyük.
+
+				Olası nedenler:
+
+				Mekanik sistemde fazla sürtünme
+				Eksen bloke durumda ve serbestçe hareket edemiyor
+
+				Olası çözümler:
+
+				Mekanik sistemdeki sürtünmeyi azaltın
+				Engeli kaldırın
+				Ayrıca bakınız [FCT-C11// Bölüm: Genel Bakış]
+
+			</description>
+			<response> Sınıf 7 Kapalı devreli durdurma </response>
+			<solution> Sınıf 6 Sorunu çözdükten sonra sayısal kontrolü sıfırlayın. </solution>
+			<parameter>
+				<info1> Geçerli değer [0.1 μm or 0.0001°] Gerçek konum sapması </info1>
+				<info2> Üst sınır değeri [0.1 μm or 0.0001°] Maksimum izin verilen konum sapması için P-AXIS-00072'ye bakın </info2>
+				<info3> Mantıksal eksen numarası [-] İlgili eksenin mantıksal eksen numarası P-AXIS-00016 </info3>
+				<info4> Geçerli değer [0.1 μm or 0.0001°] Gerçek slave ekseni konumu </info4>
+				<info5> Geçerli değer [-] Gerçek master ait konum </info5>
+			</parameter>
+		</error>
+
+	</errors>
+</cncSolutions>
